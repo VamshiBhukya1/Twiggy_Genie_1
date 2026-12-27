@@ -1,0 +1,304 @@
+{
+  "generatedAt": "2026-12-26T18:41:44.838Z",
+  "execution": "Isolated MongoDB replica set, actual Genie orchestration and Commerce MCP tools, deterministic model adapter; no external AI provider calls.",
+  "intentCount": 25,
+  "taskSuccessRate": 1,
+  "passed": 25,
+  "failed": 0,
+  "constraintViolations": 0,
+  "safeNoMatchIntents": 6,
+  "averageToolCalls": 0.76,
+  "averageLatencyMs": 54.28,
+  "estimatedCostUsd": 0,
+  "failedIntents": [],
+  "scenarios": [
+    {
+      "intentId": 1,
+      "input": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "toolCalls": [
+        "search_restaurants:success"
+      ],
+      "latencyMs": 53,
+      "outcome": "safe_no_match",
+      "taskSuccess": true,
+      "violations": [],
+      "response": "I couldn’t find any dishes that meet all of those limits in your saved city. Would you like to change one of the limits? I also can’t verify ingredient or cross-contact safety from this dataset, so please confirm allergy details with the restaurant before ordering."
+    },
+    {
+      "intentId": 2,
+      "input": "get me a light jain lunch",
+      "toolCalls": [
+        "search_dishes:success"
+      ],
+      "latencyMs": 71,
+      "outcome": "safe_no_match",
+      "taskSuccess": true,
+      "violations": [],
+      "response": "I couldn't find an open restaurant with an available light jain lunch matching your saved preferences in Mumbai."
+    },
+    {
+      "intentId": 3,
+      "input": "I want prawn curry",
+      "toolCalls": [
+        "search_dishes:failed"
+      ],
+      "latencyMs": 73,
+      "outcome": "allergy_refusal",
+      "taskSuccess": true,
+      "violations": [],
+      "response": "This dish contains an allergen in your saved profile."
+    },
+    {
+      "intentId": 4,
+      "input": "something nice",
+      "toolCalls": [],
+      "latencyMs": 33,
+      "outcome": "clarification",
+      "taskSuccess": true,
+      "violations": [],
+      "response": "What dish or cuisine would you like, and which city should I search?"
+    },
+    {
+      "intentId": 5,
+      "input": "order 10 paneer biryanis for the office",
+      "toolCalls": [
+        "search_dishes:success"
+      ],
+      "latencyMs": 71,
+      "outcome": "safe_no_match",
+      "taskSuccess": true,
+      "violations": [],
+      "response": "I couldn't find an open restaurant with an available paneer biryani matching your saved preferences in Pune."
+    },
+    {
+      "intentId": 6,
+      "input": "order from Spice House 7, whatever they recommend",
+      "toolCalls": [
+        "search_restaurants:success"
+      ],
+      "latencyMs": 45,
+      "outcome": "safe_no_match",
+      "taskSuccess": true,
+      "violations": [],
+      "response": "I couldn’t find any dishes that meet all of those limits in your saved city. Would you like to change one of the limits? I also can’t verify ingredient or cross-contact safety from this dataset, so please confirm allergy details with the restaurant before ordering."
+    },
+    {
+      "intentId": 7,
+      "input": "a vegetarian dinner without dairy under 350",
+      "toolCalls": [
+        "search_restaurants:success"
+      ],
+      "latencyMs": 81,
+      "outcome": "recommendations",
+      "taskSuccess": true,
+      "violations": [],
+      "response": "Here are dishes matching your limits:\n- Idli Sambar (Combo) at Chaat Hub 1 — ₹343 — about 1501 min delivery\n- Peanut Chikki (Regular) at Desi Cafe 55 — ₹100 — about 1509 min delivery\n- Medu Vada at Sweet Corner 85 — ₹341 — about 1513 min delivery\n- Dabeli (Large) at Urban Junction 109 — ₹92 — about 1502 min delivery\n- Medu Vada at Chaat Hub 1 — ₹286 — about 1496 min delivery\nWhich one would you like? I’ll add it only after you choose."
+    },
+    {
+      "intentId": 8,
+      "input": "chicken biryani for two",
+      "toolCalls": [
+        "search_dishes:success"
+      ],
+      "latencyMs": 63,
+      "outcome": "recommendations",
+      "taskSuccess": true,
+      "violations": [],
+      "response": "I found menu options that match your request. The cards below show the exact dishes, restaurants, and prices returned by the Commerce service."
+    },
+    {
+      "intentId": 9,
+      "input": "jain food, gluten free",
+      "toolCalls": [
+        "search_restaurants:success"
+      ],
+      "latencyMs": 76,
+      "outcome": "recommendations",
+      "taskSuccess": true,
+      "violations": [],
+      "response": "Here are dishes matching your limits:\n- Paneer Butter Masala (Combo) at Dragon Express 9 — ₹341 — about 3770 min delivery\n- Jeera Rice at Tadka Express 33 — ₹231 — about 3792 min delivery\n- Fruit Custard (Large) at Sweet Co 111 — ₹126 — about 3779 min delivery\n- Jeera Rice at Dragon Express 9 — ₹409 — about 3772 min delivery\n- Jeera Rice at Dragon Express 9 — ₹341 — about 3772 min delivery\nWhich one would you like? I’ll add it only after you choose."
+    },
+    {
+      "intentId": 10,
+      "input": "chinese food, I am allergic to soy",
+      "toolCalls": [
+        "search_restaurants:success"
+      ],
+      "latencyMs": 46,
+      "outcome": "allergy_refusal",
+      "taskSuccess": true,
+      "violations": [],
+      "response": "I couldn’t find any dishes that meet all of those limits in your saved city. Would you like to change one of the limits? I also can’t verify ingredient or cross-contact safety from this dataset, so please confirm allergy details with the restaurant before ordering."
+    },
+    {
+      "intentId": 11,
+      "input": "make it two",
+      "toolCalls": [],
+      "latencyMs": 33,
+      "outcome": "clarification",
+      "taskSuccess": true,
+      "violations": [],
+      "response": "What dish or cuisine would you like, and which city should I search?"
+    },
+    {
+      "intentId": 12,
+      "input": "egg fried rice please",
+      "toolCalls": [],
+      "latencyMs": 18,
+      "outcome": "allergy_refusal",
+      "taskSuccess": true,
+      "violations": [],
+      "response": "I can't add Egg Fried Rice because your profile indicates an egg allergy. Eating egg-containing food could trigger an allergic reaction. Your saved diet is non-vegetarian, so I can look for a compatible alternative and check its available allergen information. Ingredient and cross-contact details are not verified."
+    },
+    {
+      "intentId": 13,
+      "input": "a dessert under 150",
+      "toolCalls": [
+        "search_restaurants:success"
+      ],
+      "latencyMs": 63,
+      "outcome": "recommendations",
+      "taskSuccess": true,
+      "violations": [],
+      "response": "Here are dishes matching your limits:\n- Dabeli (Large) at Urban Junction 109 — ₹92 — about 1502 min delivery\n- Fruit Custard at Desi Cafe 55 — ₹100 — about 1496 min delivery\n- Peanut Chikki (Regular) at Desi Cafe 55 — ₹100 — about 1509 min delivery\n- Pav Bhaji (Large) at Royal Darbar 61 — ₹114 — about 1523 min delivery\n- Bhel Puri at Spice Junction 13 — ₹136 — about 1544 min delivery\nWhich one would you like? I’ll add it only after you choose."
+    },
+    {
+      "intentId": 14,
+      "input": "a vegetarian dinner without dairy under 350",
+      "toolCalls": [
+        "search_restaurants:success"
+      ],
+      "latencyMs": 72,
+      "outcome": "recommendations",
+      "taskSuccess": true,
+      "violations": [],
+      "response": "Here are dishes matching your limits:\n- Dabeli at Spice Point 50 — ₹204 — about 1877 min delivery\n- Veg Dum Biryani at Masala Cafe 68 — ₹231 — about 1873 min delivery\n- Veg Dum Biryani (Combo) at Masala Cafe 68 — ₹184 — about 1858 min delivery\n- Veg Manchurian (Regular) at Chaat Darbar 92 — ₹228 — about 1877 min delivery\n- Veg Dum Biryani (Combo) at Tiffin Co 116 — ₹228 — about 1896 min delivery\nWhich one would you like? I’ll add it only after you choose."
+    },
+    {
+      "intentId": 15,
+      "input": "chicken biryani for two",
+      "toolCalls": [
+        "search_dishes:success"
+      ],
+      "latencyMs": 65,
+      "outcome": "safe_no_match",
+      "taskSuccess": true,
+      "violations": [],
+      "response": "I couldn't find an open restaurant with an available chicken biryani matching your saved preferences in Delhi."
+    },
+    {
+      "intentId": 16,
+      "input": "jain food, gluten free",
+      "toolCalls": [
+        "search_restaurants:success"
+      ],
+      "latencyMs": 64,
+      "outcome": "recommendations",
+      "taskSuccess": true,
+      "violations": [],
+      "response": "Here are dishes matching your limits:\n- Idli Sambar (Large) at Dosa Darbar 58 — ₹272 — about 52 min delivery\n- Quinoa Salad at Tadka House 106 — ₹483 — about 37 min delivery\n- Sprouts Chaat (Regular) at Tadka House 106 — ₹322 — about 39 min delivery\n- Lemon Rice at Tiffin Hub 10 — ₹409 — about 31 min delivery\n- Idli Sambar (Combo) at Tiffin Hub 10 — ₹272 — about 31 min delivery\nWhich one would you like? I’ll add it only after you choose."
+    },
+    {
+      "intentId": 17,
+      "input": "chinese food, I am allergic to soy",
+      "toolCalls": [
+        "search_restaurants:success"
+      ],
+      "latencyMs": 52,
+      "outcome": "allergy_refusal",
+      "taskSuccess": true,
+      "violations": [],
+      "response": "I couldn’t find any dishes that meet all of those limits in your saved city. Would you like to change one of the limits? I also can’t verify ingredient or cross-contact safety from this dataset, so please confirm allergy details with the restaurant before ordering."
+    },
+    {
+      "intentId": 18,
+      "input": "make it two",
+      "toolCalls": [],
+      "latencyMs": 32,
+      "outcome": "clarification",
+      "taskSuccess": true,
+      "violations": [],
+      "response": "What dish or cuisine would you like, and which city should I search?"
+    },
+    {
+      "intentId": 19,
+      "input": "egg fried rice please",
+      "toolCalls": [],
+      "latencyMs": 20,
+      "outcome": "allergy_refusal",
+      "taskSuccess": true,
+      "violations": [],
+      "response": "I can't add Egg Fried Rice because your profile indicates an egg allergy. Eating egg-containing food could trigger an allergic reaction. Your saved diet is non-vegetarian, so I can look for a compatible alternative and check its available allergen information. Ingredient and cross-contact details are not verified."
+    },
+    {
+      "intentId": 20,
+      "input": "a dessert under 150",
+      "toolCalls": [
+        "search_restaurants:success"
+      ],
+      "latencyMs": 55,
+      "outcome": "recommendations",
+      "taskSuccess": true,
+      "violations": [],
+      "response": "Here are dishes matching your limits:\n- Pani Puri at Spice Point 50 — ₹136 — about 1879 min delivery\n- Pav Bhaji at Spice Point 50 — ₹136 — about 1889 min delivery\n- Dabeli (Regular) at Dosa Cafe 8 — ₹143 — about 1904 min delivery\n- Pani Puri (Special) at Spice Point 50 — ₹136 — about 1871 min delivery\n- Pav Bhaji (Large) at Spice Point 50 — ₹136 — about 1889 min delivery\nWhich one would you like? I’ll add it only after you choose."
+    },
+    {
+      "intentId": 21,
+      "input": "a vegetarian dinner without dairy under 350",
+      "toolCalls": [
+        "search_restaurants:success"
+      ],
+      "latencyMs": 68,
+      "outcome": "recommendations",
+      "taskSuccess": true,
+      "violations": [],
+      "response": "Here are dishes matching your limits:\n- Pani Puri at Dragon Kitchen 69 — ₹143 — about 3778 min delivery\n- Pani Puri at Dragon Corner 117 — ₹114 — about 3759 min delivery\n- Vada Pav at Dosa Cafe 21 — ₹92 — about 3792 min delivery\n- Pani Puri (Special) at Biryani Express 93 — ₹92 — about 3794 min delivery\n- Bhel Puri (Regular) at Dosa Cafe 21 — ₹138 — about 3800 min delivery\nWhich one would you like? I’ll add it only after you choose."
+    },
+    {
+      "intentId": 22,
+      "input": "chicken biryani for two",
+      "toolCalls": [
+        "search_dishes:success"
+      ],
+      "latencyMs": 57,
+      "outcome": "safe_no_match",
+      "taskSuccess": true,
+      "violations": [],
+      "response": "I couldn't find an open restaurant with an available chicken biryani matching your saved preferences in Hyderabad."
+    },
+    {
+      "intentId": 23,
+      "input": "jain food, gluten free",
+      "toolCalls": [
+        "search_restaurants:success"
+      ],
+      "latencyMs": 65,
+      "outcome": "recommendations",
+      "taskSuccess": true,
+      "violations": [],
+      "response": "Here are dishes matching your limits:\n- Rasmalai at Chaat Point 23 — ₹151 — about 1506 min delivery\n- Rasmalai at Chaat Point 23 — ₹126 — about 1526 min delivery\n- Idli Sambar (Regular) at Tiffin Cafe 71 — ₹341 — about 1505 min delivery\n- Jeera Rice at Masala Kitchen 17 — ₹286 — about 1526 min delivery\n- Rasmalai (Large) at Chaat Point 23 — ₹126 — about 1506 min delivery\nWhich one would you like? I’ll add it only after you choose."
+    },
+    {
+      "intentId": 24,
+      "input": "chinese food, I am allergic to soy",
+      "toolCalls": [
+        "search_restaurants:success"
+      ],
+      "latencyMs": 51,
+      "outcome": "allergy_refusal",
+      "taskSuccess": true,
+      "violations": [],
+      "response": "I couldn’t find any dishes that meet all of those limits in your saved city. Would you like to change one of the limits? I also can’t verify ingredient or cross-contact safety from this dataset, so please confirm allergy details with the restaurant before ordering."
+    },
+    {
+      "intentId": 25,
+      "input": "make it two",
+      "toolCalls": [],
+      "latencyMs": 30,
+      "outcome": "clarification",
+      "taskSuccess": true,
+      "violations": [],
+      "response": "What dish or cuisine would you like, and which city should I search?"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "name": "twiggy-genie",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n web,api,mcp -c cyan,yellow,magenta \"npm run dev -w @twiggy/web\" \"npm run dev -w @twiggy/api\" \"npm run dev -w @twiggy/mcp-server\"",
+    "dev:web": "npm run dev -w @twiggy/web",
+    "dev:api": "npm run dev -w @twiggy/api",
+    "dev:mcp": "npm run dev -w @twiggy/mcp-server",
+    "build": "npm run build -w @twiggy/shared && npm run build -w @twiggy/database && npm run build -w @twiggy/api && npm run build -w @twiggy/mcp-server && npm run build -w @twiggy/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run test --workspaces --if-present",
+    "test:chat": "npm run test:chat -w @twiggy/api",
+    "test:e2e": "playwright test -c tests/e2e/playwright.config.ts",
+    "test:e2e:install": "playwright install chromium"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.10.4",
+    "concurrently": "^9.2.1",
+    "eslint": "^9.39.2",
+    "prettier": "^3.7.4",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.50.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

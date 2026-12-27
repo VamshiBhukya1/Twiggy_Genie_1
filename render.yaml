@@ -1,0 +1,45 @@
+services:
+  - type: web
+    name: twiggy-genie-api
+    runtime: node
+    plan: free
+    rootDir: .
+    buildCommand: npm ci --include=dev && npm run build -w @twiggy/shared && npm run build -w @twiggy/database && npm run build -w @twiggy/api
+    startCommand: npm run start -w @twiggy/api
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: CORS_ORIGIN
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.8-flash
+      - key: MCP_URL
+        sync: false
+      - key: DELIVERY_SPEED_KMH
+        value: "20"
+  - type: web
+    name: twiggy-genie-mcp
+    runtime: node
+    plan: free
+    rootDir: .
+    buildCommand: npm ci --include=dev && npm run build -w @twiggy/shared && npm run build -w @twiggy/mcp-server
+    startCommand: npm run start -w @twiggy/mcp-server
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MCP_HOST
+        value: 0.0.0.0
+      - key: COMMERCE_API_BASE_URL
+        sync: false
+      - key: MCP_ALLOWED_ORIGINS
+        value: https://inspector.modelcontextprotocol.io

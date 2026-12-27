@@ -1,0 +1,41 @@
+{
+  "name": "@twiggy/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --require ../../scripts/node-compat.cjs ../../node_modules/tsx/dist/cli.mjs watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/server.js",
+    "import:dataset": "node --require ../../scripts/node-compat.cjs ../../node_modules/tsx/dist/cli.mjs src/scripts/importDataset.ts",
+    "migrate:conversation-index": "node --require ../../scripts/node-compat.cjs ../../node_modules/tsx/dist/cli.mjs src/scripts/migrateConversationIndex.ts",
+    "test:chat": "node --experimental-vm-modules ../../node_modules/jest/bin/jest.js --runInBand src/app.test.ts -t \"chat agent integration\"",
+    "e2e:server": "node --require ../../scripts/node-compat.cjs ../../node_modules/tsx/dist/cli.mjs ../../tests/e2e/server.ts",
+    "test": "node --experimental-vm-modules ../../node_modules/jest/bin/jest.js --runInBand"
+  },
+  "dependencies": {
+    "@google/genai": "^3.12.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@twiggy/database": "*",
+    "@twiggy/shared": "*",
+    "cors": "^2.8.5",
+    "csv-parse": "^7.0.3",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "helmet": "^8.1.0",
+    "jose": "^6.3.1",
+    "zod": "^4.2.1"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/jest": "^30.0.0",
+    "@types/supertest": "^6.0.3",
+    "jest": "^30.2.0",
+    "mongodb-memory-server": "^12.1.0",
+    "supertest": "^7.1.4",
+    "ts-jest": "^29.4.6",
+    "tsx": "^4.21.0"
+  }
+}
